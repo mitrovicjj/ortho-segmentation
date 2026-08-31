@@ -65,9 +65,7 @@ CLASS_NAMES = {
 # Higher number = higher priority in the final mask.
 #
 # water > building > road > vegetation > background
-#
-# This is a methodological rasterization rule, not a claim
-# that one object is inherently more important than another.
+
 CLASS_PRIORITY = {
     BACKGROUND: 0,
     VEGETATION: 1,
