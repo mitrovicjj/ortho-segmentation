@@ -2,7 +2,6 @@ from pathlib import Path
 
 import geopandas as gpd
 
-
 RAW_DIR = Path("data")
 PROCESSED_DIR = Path("data/processed")
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
@@ -23,6 +22,24 @@ ROAD_HIGHWAYS = {
     "living_street",
     "service",
 }
+
+HIGHWAY_WIDTH_M = {
+    "motorway": 12.0,
+    "motorway_link": 8.0,
+    "trunk": 10.0,
+    "trunk_link": 7.0,
+    "primary": 9.0,
+    "primary_link": 6.5,
+    "secondary": 7.5,
+    "secondary_link": 6.0,
+    "tertiary": 6.5,
+    "tertiary_link": 5.0,
+    "unclassified": 5.0,
+    "residential": 5.5,
+    "living_street": 4.5,
+    "service": 3.5,
+}
+DEFAULT_WIDTH_M = 5.0
 
 
 def elongation_ratio(geom):
@@ -120,7 +137,23 @@ def clean_roads():
     print("After valid geometry:", len(gdf))
 
     gdf["length_m"] = gdf.geometry.length
+    gdf = gdf[gdf["length_m"] >= 1.0].copy()  # odbaci degenerisane, nula-dužine segmente
+    print("After length >= 1 m:", len(gdf))
     print("Total length m:", gdf["length_m"].sum())
+
+    if gdf.crs is None or not gdf.crs.is_projected:
+        raise ValueError(
+            f"CRS mora biti projektovan (metri) za buffer, trenutno: {gdf.crs}"
+        )
+
+    widths = gdf["highway"].map(HIGHWAY_WIDTH_M).fillna(DEFAULT_WIDTH_M)
+    n_fallback = (~gdf["highway"].isin(HIGHWAY_WIDTH_M.keys())).sum()
+    print(f"{n_fallback}/{len(gdf)} objekata koristi fallback širinu ({DEFAULT_WIDTH_M} m)")
+
+    gdf["width_m"] = widths
+    gdf["geometry"] = gdf.geometry.buffer(widths / 2, cap_style=2)
+    print("After buffer, geometry types:")
+    print(gdf.geometry.geom_type.value_counts())
 
     return gdf
 

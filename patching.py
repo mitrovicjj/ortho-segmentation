@@ -401,44 +401,26 @@ print(
 # MASK RASTERIZATION
 # ============================================================
 
-def rasterize_multiclass_mask(
-    buildings_gdf,
-    vegetation_gdf,
-    roads_gdf,
-    water_gdf,
-    transform,
-    shape,
-):
-    """
-    Create a multiclass segmentation mask.
-
-    Classes:
-        0 = background
-        1 = building
-        2 = vegetation
-        3 = road
-        4 = water
-
-    Explicit overlap priority:
-
-        water
-        >
-        building
-        >
-        road
-        >
-        vegetation
-        >
-        background
-
-    Later classes overwrite earlier classes.
-    """
-
-    mask = np.zeros(
-        shape,
-        dtype=np.uint8,
-    )
-
+def rasterize_multiclass_mask(buildings_gdf, vegetation_gdf, roads_gdf, water_gdf, transform, shape):
+    mask = np.zeros(shape, dtype=np.uint8)
+    layers = {
+        VEGETATION: vegetation_gdf,
+        ROAD: roads_gdf,
+        BUILDING: buildings_gdf,
+        WATER: water_gdf,
+    }
+    # Sortiraj po CLASS_PRIORITY da redosled bude EKSPLICITNO
+    # vođen istom promenljivom koja se i ispisuje, ne hardkodiran.
+    for class_id in sorted(layers, key=lambda c: CLASS_PRIORITY[c]):
+        gdf = layers[class_id]
+        if gdf.empty:
+            continue
+        shapes = [(geom, class_id) for geom in gdf.geometry if geom is not None and not geom.is_empty]
+        if not shapes:
+            continue
+        rasterized = rasterize(shapes, out_shape=shape, transform=transform, fill=0, all_touched=True, dtype=np.uint8)
+        mask[rasterized > 0] = class_id
+    return mask
 
     # --------------------------------------------------------
     # Vegetation
