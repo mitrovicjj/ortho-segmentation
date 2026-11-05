@@ -1,0 +1,59 @@
+{
+  "_source": "outputs/dataset_v2: manifest.json, outputs_hashes.csv, leakage_report.json, patches.csv",
+  "_created_from_manifest_utc": "2026-11-03T11:00:22+00:00",
+  "_dataset_hash_for_reference_only": "489a466dbae321e6b7755c32108d61ef6d592919d7733223eda02fc6bbcff18a",
+  "seed": 42,
+  "crs": "EPSG:32634",
+  "libraries": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "rasterio": "1.5.0",
+    "geopandas": "1.1.4",
+    "shapely": "2.1.2",
+    "pyproj": "3.7.2",
+    "h3": "4.5.0",
+    "osmnx": "2.1.1",
+    "matplotlib": "3.11.1"
+  },
+  "inputs": {
+    "campus.tif": "c948429b20d74a84e3338a5efa8f14e02c3602386e36190cb7d410c478c3b536"
+  },
+  "files": {
+    "patches.csv": "e1df42bd51a68872c93af1f3e9ca1ccaae8f71be2ad5990abf7ae749aaddf9c8",
+    "splits.csv": "a5551ab91d6e8a58b57a597e49006fb53fe57f65b48f411fb53422af82cba268",
+    "cleaning_decisions.csv": "9f5e2232a1a14618b602608749a94fc8f76099a42e5291c8b186af6dd6707961",
+    "leakage_report.json": "31755e7ec83e88a8fd5ee378f3b3f31f1589fc1254308e5f95a9b178947ffcd0",
+    "alignment/tolerances.json": "1bad3c4799d90e582e04fc3e4e05f1a5c80c585b662afe1aba770596439b93b3",
+    "layers/buildings.geojson": "3dbe6afd6d0f85861b35c8615d92d0bfac58ac175b6dd0ae9441d30f711695bc",
+    "layers/roads.geojson": "b266ee415f9e4216b6b132ec64611f6446692f3d7aa611193d3e75c1b87f5932",
+    "layers/vegetation.geojson": "9ace56ad4de4a9e7cc05bee172edaf5dcc8ff6cc8ccc5e16f2cd0cec1dae7ccc",
+    "layers/water.geojson": "286832c2a1a6cf958745834c4d9cae77cdff1add3b800a62319defba5258be06",
+    "layers/ignore.geojson": "9a613f04d5893a9fa1c95f941ea128acf8e967832d25d904948d14d3ffb15a5d",
+    "osm_raw/buildings.geojson": "d3d1f235e4ebeb43a819d945d1d5c8f47adc16df5a894d086d7637ab376b7e6d",
+    "osm_raw/roads.geojson": "7720fa944e1f1d53e61436cdff4fa5117043537f16434b12856764024397681f",
+    "osm_raw/water.geojson": "781ea56148222ee8aac4b5523114ad0ba739e3b3d584b3e113acf5b5d1f678d6",
+    "osm_raw/vegetation.geojson": "a5e42f5f3e87acb357e99492fb98339dc2c5c93db6b8f5686d5a944cb332d6a9"
+  },
+  "directories": {
+    "images": "7a7cdbc2d3f2698bcb312fae79f1e067bb5ed043714085d95845c6b6c4710410",
+    "masks": "edfe093f8a6a0000ef1d0acb680e9d83564393d7a60dd845f180c35246a2c41f",
+    "masks_soft_sigma2": "75034700233c2d97293519c258b47b1fc201903f3f2a31a6cf3c37a6ba41a875"
+  },
+  "mask_hash_final": {
+    "train": "932cd682f265c9c1a9e227ea038a81991b7e31ce222d3024f96da75ae9593c13",
+    "val": "3ac13c8bfa40c90ae0fc1e23b11be87cfc1ddda65db9b8482069ee89c53cc6b7",
+    "test": "c9417bc97e8393df9bd0a4f39745daf511b3bf6c85d58f0e8eb0eb478dfad62c"
+  },
+  "counts": {
+    "patches_per_split": {
+      "train": 1002,
+      "buffer": 439,
+      "val": 221,
+      "test": 270
+    },
+    "smoothed_train_patches": 74
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "_source": "sačuvani izlazi notebooks/train_eval_dataset_v2.ipynb, sekcije 5b i 6b",
+  "_precision": "best_val_miou na 6 decimala, ostalo na 3 decimale; pooštriti kad val_results.json stigne sa Drive-a",
+  "_note": "intervali su bootstrap po H3 rezoluciji 9, a split je rađen na rezoluciji 8, pa su preuski",
+  "n_val_patches": 221,
+  "seeds": {
+    "42": {
+      "best_epoch": 10,
+      "best_val_miou": 0.60444,
+      "stopped_epoch": 18,
+      "epochs_run": 18,
+      "miou": 0.604,
+      "miou_ci95": [
+        0.547,
+        0.638
+      ],
+      "n_clean": 109,
+      "n_patches": 221,
+      "miou_without_qc": 0.414,
+      "iou": {
+        "background": 0.335,
+        "building": 0.69,
+        "vegetation": 0.635,
+        "road": 0.368,
+        "water": 0.994
+      },
+      "iou_ci95": {
+        "background": [
+          0.247,
+          0.393
+        ],
+        "building": [
+          0.671,
+          0.706
+        ],
+        "vegetation": [
+          0.406,
+          0.78
+        ],
+        "road": [
+          0.307,
+          0.408
+        ],
+        "water": [
+          0.911,
+          1.0
+        ]
+      },
+      "precision": {
+        "background": 0.67,
+        "building": 0.746,
+        "vegetation": 0.713,
+        "road": 0.463,
+        "water": 1.0
+      },
+      "recall": {
+        "background": 0.401,
+        "building": 0.902,
+        "vegetation": 0.853,
+        "road": 0.642,
+        "water": 0.995
+      },
+      "iou_without_qc": {
+        "background": 0.321,
+        "building": 0.693,
+        "vegetation": 0.432,
+        "road": 0.376,
+        "water": 0.248
+      },
+      "bf1": {
+        "1": {
+          "background": 0.033,
+          "building": 0.032,
+          "vegetation": 0.018,
+          "road": 0.018,
+          "water": 0.01
+        },
+        "2": {
+          "background": 0.054,
+          "building": 0.054,
+          "vegetation": 0.03,
+          "road": 0.031,
+          "water": 0.018
+        },
+        "3": {
+          "background": 0.078,
+          "building": 0.079,
+          "vegetation": 0.042,
+          "road": 0.047,
+          "water": 0.025
+        },
+        "5": {
+          "background": 0.123,
+          "building": 0.125,
+          "vegetation": 0.069,
+          "road": 0.079,
+          "water": 0.055
+        },
+        "9": {
+          "background": 0.207,
+          "building": 0.207,
+          "vegetation": 0.122,
+          "road": 0.146,
+          "water": 0.09
+        }
+      },
+      "ap": {
+        "AP50_all": 0.461,
+        "AP50_micro": 0.03,
+        "AP50_small": 0.419,
+        "AP50_large": 0.768,
+        "AP75_all": 0.205,
+        "AP75_micro": 0.006,
+        "AP75_small": 0.145,
+        "AP75_large": 0.381
+      },
+      "ap_ci95": {
+        "AP50_all": [
+          0.359,
+          0.521
+        ],
+        "AP50_micro": [
+          0.0,
+          0.059
+        ],
+        "AP50_small": [
+          0.169,
+          0.566
+        ],
+        "AP50_large": [
+          0.683,
+          0.827
+        ],
+        "AP75_all": [
+          0.166,
+          0.242
+        ],
+        "AP75_micro": [
+          0.0,
+          0.016
+        ],
+        "AP75_small": [
+          0.036,
+          0.235
+        ],
+        "AP75_large": [
+          0.321,
+          0.446
+        ]
+      }
+    },
+    "123": {
+      "best_epoch": 13,
+      "best_val_miou": 0.591453,
+      "stopped_epoch": 21,
+      "epochs_run": 21,
+      "miou": 0.591,
+      "miou_ci95": [
+        0.538,
+        0.627
+      ],
+      "n_clean": 109,
+      "n_patches": 221,
+      "miou_without_qc": 0.396,
+      "iou": {
+        "background": 0.323,
+        "building": 0.686,
+        "vegetation": 0.574,
+        "road": 0.38,
+        "water": 0.994
+      },
+      "iou_ci95": {
+        "background": [
+          0.272,
+          0.361
+        ],
+        "building": [
+          0.663,
+          0.703
+        ],
+        "vegetation": [
+          0.346,
+          0.747
+        ],
+        "road": [
+          0.321,
+          0.417
+        ],
+        "water": [
+          0.905,
+          1.0
+        ]
+      },
+      "precision": {
+        "background": 0.582,
+        "building": 0.737,
+        "vegetation": 0.716,
+        "road": 0.466,
+        "water": 1.0
+      },
+      "recall": {
+        "background": 0.421,
+        "building": 0.908,
+        "vegetation": 0.743,
+        "road": 0.672,
+        "water": 0.994
+      },
+      "iou_without_qc": {
+        "background": 0.325,
+        "building": 0.689,
+        "vegetation": 0.389,
+        "road": 0.395,
+        "water": 0.184
+      },
+      "bf1": {
+        "1": {
+          "background": 0.027,
+          "building": 0.026,
+          "vegetation": 0.01,
+          "road": 0.023,
+          "water": 0.037
+        },
+        "2": {
+          "background": 0.045,
+          "building": 0.045,
+          "vegetation": 0.017,
+          "road": 0.036,
+          "water": 0.043
+        },
+        "3": {
+          "background": 0.067,
+          "building": 0.066,
+          "vegetation": 0.024,
+          "road": 0.053,
+          "water": 0.054
+        },
+        "5": {
+          "background": 0.111,
+          "building": 0.111,
+          "vegetation": 0.042,
+          "road": 0.083,
+          "water": 0.089
+        },
+        "9": {
+          "background": 0.191,
+          "building": 0.19,
+          "vegetation": 0.072,
+          "road": 0.145,
+          "water": 0.155
+        }
+      },
+      "ap": {
+        "AP50_all": 0.43,
+        "AP50_micro": 0.016,
+        "AP50_small": 0.35,
+        "AP50_large": 0.772,
+        "AP75_all": 0.165,
+        "AP75_micro": 0.002,
+        "AP75_small": 0.132,
+        "AP75_large": 0.33
+      },
+      "ap_ci95": {
+        "AP50_all": [
+          0.374,
+          0.479
+        ],
+        "AP50_micro": [
+          0.002,
+          0.038
+        ],
+        "AP50_small": [
+          0.24,
+          0.48
+        ],
+        "AP50_large": [
+          0.701,
+          0.831
+        ],
+        "AP75_all": [
+          0.141,
+          0.198
+        ],
+        "AP75_micro": [
+          0.0,
+          0.006
+        ],
+        "AP75_small": [
+          0.053,
+          0.203
+        ],
+        "AP75_large": [
+          0.277,
+          0.387
+        ]
+      }
+    }
+  }
+}

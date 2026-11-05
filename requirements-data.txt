@@ -1,0 +1,25 @@
+# Lokalno okruženje (.venv, Python 3.13.12): priprema skupa i testovi.
+# Verzije paketa za pripremu skupa su iste kao u outputs/dataset_v2/manifest.json.
+# Ne mijenjati ih dok se izlazi porede sa tests/golden/, jer druga verzija može dati drugačije bajtove.
+numpy==2.5.1
+pandas==3.0.5
+scipy==1.18.0
+rasterio==1.5.0
+geopandas==1.1.4
+shapely==2.1.2
+pyproj==3.7.2
+h3==4.5.0
+osmnx==2.1.1
+matplotlib==3.11.1
+affine==2.4.0
+tqdm==4.70.0
+ipython==9.16.1
+ipykernel==7.3.0
+
+# Testovi. PyTorch je ovdje CPU verzija, a trening radi u Colab-u (requirements-train.txt).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0
+transformers==5.22.0
+onnx==1.23.2
+onnxruntime==1.23.2
+pytest==9.2.0

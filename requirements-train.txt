@@ -1,0 +1,19 @@
+# Colab (GPU, Python 3.13.16): trening, evaluacija i ONNX izvoz.
+# Zaključane verzije su one koje je prvi puni run zapisao u ENV (train_eval_dataset_v2.ipynb).
+# Colab sam donosi torch i numpy, pa se ovaj fajl koristi kao zapis i za provjeru, ne za reinstalaciju.
+torch==2.11.0
+transformers==5.22.0
+numpy==2.4.6
+pandas==2.2.3
+
+# Ista verzija kao u zadatak_b/requirements-x86.txt, da model provjeravamo istim izvršiocem.
+onnx==1.23.2
+onnxruntime==1.23.2
+
+# Verzije ovih paketa prvi run nije zapisao; zaključati ih čim ih provenance počne bilježiti.
+accelerate
+onnxscript
+scipy
+matplotlib
+tqdm
+pydensecrf @ git+https://github.com/lucasb-eyer/pydensecrf.git
