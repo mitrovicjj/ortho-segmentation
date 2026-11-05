@@ -1,297 +1,322 @@
 {
-  "_source": "sačuvani izlazi notebooks/train_eval_dataset_v2.ipynb, sekcije 5b i 6b",
-  "_precision": "best_val_miou na 6 decimala, ostalo na 3 decimale; pooštriti kad val_results.json stigne sa Drive-a",
+  "_source": "outputs/training_v2/final/seed*/ (train_done.json, val_results.json), preuzeto sa Drive-a",
   "_note": "intervali su bootstrap po H3 rezoluciji 9, a split je rađen na rezoluciji 8, pa su preuski",
   "n_val_patches": 221,
   "seeds": {
     "42": {
       "best_epoch": 10,
-      "best_val_miou": 0.60444,
+      "best_val_miou": 0.6044396188263705,
       "stopped_epoch": 18,
       "epochs_run": 18,
-      "miou": 0.604,
+      "miou": 0.6044396188263705,
       "miou_ci95": [
-        0.547,
-        0.638
+        0.5470264305629408,
+        0.6380914189882456
       ],
       "n_clean": 109,
       "n_patches": 221,
-      "miou_without_qc": 0.414,
+      "miou_without_qc": 0.414108901936417,
       "iou": {
-        "background": 0.335,
-        "building": 0.69,
-        "vegetation": 0.635,
-        "road": 0.368,
-        "water": 0.994
+        "background": 0.3348756490880798,
+        "building": 0.6898753797589721,
+        "vegetation": 0.6349699571994735,
+        "road": 0.36804499396207047,
+        "water": 0.994432114123257
       },
       "iou_ci95": {
         "background": [
-          0.247,
-          0.393
+          0.24679562281848288,
+          0.3930830313183497
         ],
         "building": [
-          0.671,
-          0.706
+          0.6710893409236656,
+          0.7061427044480573
         ],
         "vegetation": [
-          0.406,
-          0.78
+          0.4062629161948461,
+          0.779710398867061
         ],
         "road": [
-          0.307,
-          0.408
+          0.30740781903204456,
+          0.4075940480340603
         ],
         "water": [
-          0.911,
-          1.0
+          0.9111713679252627,
+          0.999685408531324
         ]
       },
       "precision": {
-        "background": 0.67,
-        "building": 0.746,
-        "vegetation": 0.713,
-        "road": 0.463,
-        "water": 1.0
+        "background": 0.6702196053622774,
+        "building": 0.745945653299486,
+        "vegetation": 0.7127591127942066,
+        "road": 0.46294114513237083,
+        "water": 0.9997946922902338
       },
       "recall": {
-        "background": 0.401,
-        "building": 0.902,
-        "vegetation": 0.853,
-        "road": 0.642,
-        "water": 0.995
+        "background": 0.40094063521966117,
+        "building": 0.9017482796365551,
+        "vegetation": 0.8533303391638952,
+        "road": 0.6422783713165283,
+        "water": 0.9946352251063643
       },
       "iou_without_qc": {
-        "background": 0.321,
-        "building": 0.693,
-        "vegetation": 0.432,
-        "road": 0.376,
-        "water": 0.248
+        "background": 0.3212414008659105,
+        "building": 0.6930670574937856,
+        "vegetation": 0.43231164099596125,
+        "road": 0.3762904938763287,
+        "water": 0.2476339164500989
       },
       "bf1": {
         "1": {
-          "background": 0.033,
-          "building": 0.032,
-          "vegetation": 0.018,
-          "road": 0.018,
-          "water": 0.01
+          "background": 0.032780702358238586,
+          "building": 0.032420314167336296,
+          "vegetation": 0.017987823768316022,
+          "road": 0.01802924100983949,
+          "water": 0.010084925690021233
         },
         "2": {
-          "background": 0.054,
-          "building": 0.054,
-          "vegetation": 0.03,
-          "road": 0.031,
-          "water": 0.018
+          "background": 0.053785398145952006,
+          "building": 0.05352633850341903,
+          "vegetation": 0.0295816216356774,
+          "road": 0.03147933881092619,
+          "water": 0.0176483079173581
         },
         "3": {
-          "background": 0.078,
-          "building": 0.079,
-          "vegetation": 0.042,
-          "road": 0.047,
-          "water": 0.025
+          "background": 0.07823799131714569,
+          "building": 0.07914886661380108,
+          "vegetation": 0.04241853361966364,
+          "road": 0.04734116325281914,
+          "water": 0.024549351349816905
         },
         "5": {
-          "background": 0.123,
-          "building": 0.125,
-          "vegetation": 0.069,
-          "road": 0.079,
-          "water": 0.055
+          "background": 0.12348519935964962,
+          "building": 0.12521505795980029,
+          "vegetation": 0.06851334868859306,
+          "road": 0.07898660476631908,
+          "water": 0.05493779811946623
         },
         "9": {
-          "background": 0.207,
-          "building": 0.207,
-          "vegetation": 0.122,
-          "road": 0.146,
-          "water": 0.09
+          "background": 0.2071190470137233,
+          "building": 0.20738548042024987,
+          "vegetation": 0.12155882480748417,
+          "road": 0.14562470131108451,
+          "water": 0.09036502787991278
         }
       },
       "ap": {
-        "AP50_all": 0.461,
-        "AP50_micro": 0.03,
-        "AP50_small": 0.419,
-        "AP50_large": 0.768,
-        "AP75_all": 0.205,
-        "AP75_micro": 0.006,
-        "AP75_small": 0.145,
-        "AP75_large": 0.381
+        "AP50_all": 0.4605330913860146,
+        "AP50_micro": 0.02974135301706456,
+        "AP50_small": 0.4187435126291809,
+        "AP50_large": 0.7675247169765805,
+        "AP75_all": 0.20514811000258254,
+        "AP75_micro": 0.0063039543715872216,
+        "AP75_small": 0.14521089252096878,
+        "AP75_large": 0.38054744400597124
       },
       "ap_ci95": {
         "AP50_all": [
-          0.359,
-          0.521
+          0.3593527993957899,
+          0.5214746545290389
         ],
         "AP50_micro": [
           0.0,
-          0.059
+          0.058699821727047304
         ],
         "AP50_small": [
-          0.169,
-          0.566
+          0.16862553982501038,
+          0.5662419617515151
         ],
         "AP50_large": [
-          0.683,
-          0.827
+          0.6827668874257435,
+          0.8269456881227928
         ],
         "AP75_all": [
-          0.166,
-          0.242
+          0.1661528882675152,
+          0.24241460993703626
         ],
         "AP75_micro": [
           0.0,
-          0.016
+          0.016485077637612422
         ],
         "AP75_small": [
-          0.036,
-          0.235
+          0.03575717831652325,
+          0.23534955914319633
         ],
         "AP75_large": [
-          0.321,
-          0.446
+          0.3206071496031533,
+          0.4455766427580144
         ]
+      },
+      "n_gt_buildings": {
+        "all": 374,
+        "micro": 111,
+        "small": 82,
+        "large": 181
+      },
+      "files": {
+        "best.pt": "d051ca15a8261d539ebfdd608b37f7aa5cca4c1d99e1af89c638e4cc07e2e852",
+        "train_log.csv": "3801f60ddcb02c829571796248846deb1d1943debb7b0ca8ebace65d7658af03",
+        "train_done.json": "87f0e58c81c3bd6edc0c05380befc70863772c677d0aa8e2efa1962d2bec53db",
+        "val_results.json": "74256714f6f383c582240cd24c83f3615a0af96fa78fb12b8d2429905ab49479",
+        "val_per_patch.npz": "180be9dac04147b9e52be58543c225ed8bd5e0a5bc81298364f59101434bc2a3"
       }
     },
     "123": {
       "best_epoch": 13,
-      "best_val_miou": 0.591453,
+      "best_val_miou": 0.5914531528592502,
       "stopped_epoch": 21,
       "epochs_run": 21,
-      "miou": 0.591,
+      "miou": 0.5914531528592502,
       "miou_ci95": [
-        0.538,
-        0.627
+        0.5383825675287491,
+        0.6268472424550369
       ],
       "n_clean": 109,
       "n_patches": 221,
-      "miou_without_qc": 0.396,
+      "miou_without_qc": 0.39637433444887354,
       "iou": {
-        "background": 0.323,
-        "building": 0.686,
-        "vegetation": 0.574,
-        "road": 0.38,
-        "water": 0.994
+        "background": 0.3229341828204879,
+        "building": 0.6860557618876537,
+        "vegetation": 0.5741231200211775,
+        "road": 0.3801126382037063,
+        "water": 0.9940400613632253
       },
       "iou_ci95": {
         "background": [
-          0.272,
-          0.361
+          0.2724940659188153,
+          0.361311308703849
         ],
         "building": [
-          0.663,
-          0.703
+          0.6632425907971772,
+          0.7034952726749542
         ],
         "vegetation": [
-          0.346,
-          0.747
+          0.3463495895188604,
+          0.7470197472059961
         ],
         "road": [
-          0.321,
-          0.417
+          0.32128344607648,
+          0.4170271888551511
         ],
         "water": [
-          0.905,
-          1.0
+          0.9047134312455937,
+          0.999685408531324
         ]
       },
       "precision": {
-        "background": 0.582,
-        "building": 0.737,
-        "vegetation": 0.716,
-        "road": 0.466,
-        "water": 1.0
+        "background": 0.5818984230891662,
+        "building": 0.7370815169810692,
+        "vegetation": 0.7160291707036526,
+        "road": 0.46647000127083343,
+        "water": 0.9997047676958686
       },
       "recall": {
-        "background": 0.421,
-        "building": 0.908,
-        "vegetation": 0.743,
-        "road": 0.672,
-        "water": 0.994
+        "background": 0.4205049604758675,
+        "building": 0.9083432418403287,
+        "vegetation": 0.7433863543967029,
+        "road": 0.6724775195481663,
+        "water": 0.9943319568617839
       },
       "iou_without_qc": {
-        "background": 0.325,
-        "building": 0.689,
-        "vegetation": 0.389,
-        "road": 0.395,
-        "water": 0.184
+        "background": 0.3250070344300106,
+        "building": 0.6890102308010282,
+        "vegetation": 0.38869609038515335,
+        "road": 0.39524737273429833,
+        "water": 0.18391094389387738
       },
       "bf1": {
         "1": {
-          "background": 0.027,
-          "building": 0.026,
-          "vegetation": 0.01,
-          "road": 0.023,
-          "water": 0.037
+          "background": 0.027188877054599245,
+          "building": 0.026022494230960484,
+          "vegetation": 0.009872568431113313,
+          "road": 0.023025631840523378,
+          "water": 0.036514522821576766
         },
         "2": {
-          "background": 0.045,
-          "building": 0.045,
-          "vegetation": 0.017,
-          "road": 0.036,
-          "water": 0.043
+          "background": 0.04547052364042753,
+          "building": 0.04474355711045207,
+          "vegetation": 0.016564821002995216,
+          "road": 0.03648712146377121,
+          "water": 0.04302862485358017
         },
         "3": {
-          "background": 0.067,
-          "building": 0.066,
-          "vegetation": 0.024,
-          "road": 0.053,
-          "water": 0.054
+          "background": 0.06716936879375168,
+          "building": 0.06645353581179592,
+          "vegetation": 0.024375454735728896,
+          "road": 0.05291213577857464,
+          "water": 0.05421853388658368
         },
         "5": {
-          "background": 0.111,
-          "building": 0.111,
-          "vegetation": 0.042,
-          "road": 0.083,
-          "water": 0.089
+          "background": 0.11120930933679656,
+          "building": 0.11096337640314619,
+          "vegetation": 0.04151166238153802,
+          "road": 0.08344070441289247,
+          "water": 0.08943899084744156
         },
         "9": {
-          "background": 0.191,
-          "building": 0.19,
-          "vegetation": 0.072,
-          "road": 0.145,
-          "water": 0.155
+          "background": 0.19074991557380816,
+          "building": 0.19026968652155002,
+          "vegetation": 0.07169150437204218,
+          "road": 0.144930789018874,
+          "water": 0.15488923379468528
         }
       },
       "ap": {
-        "AP50_all": 0.43,
-        "AP50_micro": 0.016,
-        "AP50_small": 0.35,
-        "AP50_large": 0.772,
-        "AP75_all": 0.165,
-        "AP75_micro": 0.002,
-        "AP75_small": 0.132,
-        "AP75_large": 0.33
+        "AP50_all": 0.42988177771598934,
+        "AP50_micro": 0.016192955262722707,
+        "AP50_small": 0.3503113968115292,
+        "AP50_large": 0.771721558932323,
+        "AP75_all": 0.16528245526749347,
+        "AP75_micro": 0.0021689447221362114,
+        "AP75_small": 0.13231748978896424,
+        "AP75_large": 0.3299158111848558
       },
       "ap_ci95": {
         "AP50_all": [
-          0.374,
-          0.479
+          0.3737299286886929,
+          0.4785747016772338
         ],
         "AP50_micro": [
-          0.002,
-          0.038
+          0.0020699405378118785,
+          0.037628730307443625
         ],
         "AP50_small": [
-          0.24,
-          0.48
+          0.2400203370865585,
+          0.48036743291567674
         ],
         "AP50_large": [
-          0.701,
-          0.831
+          0.7006902022630963,
+          0.8308447820640579
         ],
         "AP75_all": [
-          0.141,
-          0.198
+          0.1413124582370201,
+          0.19791776673000006
         ],
         "AP75_micro": [
           0.0,
-          0.006
+          0.00645525621332073
         ],
         "AP75_small": [
-          0.053,
-          0.203
+          0.05329593674226216,
+          0.20326424245407845
         ],
         "AP75_large": [
-          0.277,
-          0.387
+          0.27650749502487354,
+          0.38733428070121434
         ]
+      },
+      "n_gt_buildings": {
+        "all": 374,
+        "micro": 111,
+        "small": 82,
+        "large": 181
+      },
+      "files": {
+        "best.pt": "e9dfb09da5a6d9672a02555c181ba6e531ed0eb88c065df82813e5ae1a3950dc",
+        "train_log.csv": "70da403f913ece0564bb881d98d822bb127a2345ab88d8dfeccf9c855c84e591",
+        "train_done.json": "e9fa114f773e9534837e57ce137dbc87a4db21c96d36a1ceecb863c8452d6c92",
+        "val_results.json": "7e0fe3c957846938f6b6239a2c5f4ecdef6cc1223f976466cc9c7d8d2de47ca9",
+        "val_per_patch.npz": "502ae913808bd68e479e4da928c3957fd6cf0d0f44cb7e7db974f200785fa41c"
       }
     }
   }

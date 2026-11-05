@@ -118,8 +118,7 @@ def test_missing_file_is_an_error_not_a_skip(tmp_path):
 def test_val_golden_miou_is_mean_of_class_iou(seed):
     entry = VAL["seeds"][seed]
     assert set(entry["iou"]) == set(CLASSES)
-    # IoU je zapisan na 3 decimale, pa prosjek smije odstupati najviše za grešku zaokruživanja
-    assert abs(np.mean([entry["iou"][c] for c in CLASSES]) - entry["best_val_miou"]) <= 0.0006
+    assert np.mean([entry["iou"][c] for c in CLASSES]) == pytest.approx(entry["best_val_miou"], abs=1e-9)
 
 
 @pytest.mark.parametrize("seed", sorted(VAL["seeds"]))
