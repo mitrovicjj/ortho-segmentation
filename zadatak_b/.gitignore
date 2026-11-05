@@ -1,0 +1,3 @@
+# veliki fajlovi: model, ulazi i izlazi po patchu (CSV/JSON/PNG rezultati ostaju u gitu)
+data/
+results/outputs_*/

@@ -1,0 +1,8 @@
+# x86 (Fedora) okruženje za Zadatak B. PyTorch nije potreban: ONNX model se pravi u notebooku.
+# onnxruntime je zaključan na verziju koju Debian ima za sparc64 (provjereno 2026-11-05), da obje
+# platforme izvršavaju isti kod. Ako se Debian paket u međuvremenu promijeni, uskladi ovu verziju.
+onnxruntime==1.23.2
+onnx
+numpy
+matplotlib
+pytest
