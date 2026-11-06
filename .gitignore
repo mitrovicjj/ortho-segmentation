@@ -7,10 +7,10 @@ __pycache__/
 *.ecw
 *.tif
 .ipynb_checkpoints/
-cache/
-data/
-models/
-outputs/
+/cache/
+/data/
+/models/
+/outputs/
 *.pth
 *.pt
 *.ckpt
