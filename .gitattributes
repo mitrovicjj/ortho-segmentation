@@ -1,0 +1,5 @@
+# Kod i skripte se uvijek čuvaju i otvaraju sa Unix krajem reda (LF), i na Windows-u gdje je core.autocrlf = true.
+# Razlozi: code_hash u manifestima skupova ne smije zavisiti od checkout-a, a bash skripte iz zadatak_b/scripts
+# sa Windows krajem reda ne rade na Fedori.
+*.py text eol=lf
+*.sh text eol=lf

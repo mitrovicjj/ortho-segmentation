@@ -203,6 +203,15 @@ Sve na val skupu, bez treninga. Skripte: `analysis/v2_val_logits.py`, `analysis/
   uključen. ONNX sa 4 izlazna kanala prolazi provjeru. DenseCRF lokalno nije provjeren (`pydensecrf` nije instaliran),
   a test ćelija nije pokretana.
 
+## 2026-11-25 · Krajevi redova u kodu (`.gitattributes`)
+
+* **Problem:** git na Windows-u (`core.autocrlf = true`) pri checkout-u prebacuje fajlove na Windows kraj reda.
+  U svježem klonu repoa `code_hash` je zato bio `ddcedbf803ea…` umjesto `8723801985820e08…`, iako je kod isti, a bash
+  skripte iz `zadatak_b/scripts/` su dobile Windows kraj reda, sa kojim na Fedori ne rade.
+* **Rješenje:** `.gitattributes` drži `.py` i `.sh` fajlove uvijek sa Unix krajem reda. Provjereno na novom klonu:
+  0 Windows krajeva redova i `code_hash` `8723801985820e08…`, isti kao u manifestu v3. Svi `.py` i `.sh` fajlovi u
+  commitima su već bili u Unix obliku, pa se sadržaj nijednog fajla nije promijenio.
+
 ---
 
 ## Otvorena ograničenja (za poglavlje o ograničenjima)
