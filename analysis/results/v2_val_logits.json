@@ -1,0 +1,43 @@
+{
+  "script": "analysis/v2_val_logits.py",
+  "script_sha256": "86ca21aa16bdcf4c50810ad32fd09e80308d87fd0271bd5c78784e716dc0c69a",
+  "seed": null,
+  "created_utc": "2026-11-25T11:15:49+00:00",
+  "libraries": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.22.0",
+    "h3": "4.5.0",
+    "matplotlib": "3.11.1"
+  },
+  "inputs": {
+    "outputs/dataset_v2/patches.csv": "e1df42bd51a68872c93af1f3e9ca1ccaae8f71be2ad5990abf7ae749aaddf9c8",
+    "outputs/training_v2/final/seed42/best.pt": "d051ca15a8261d539ebfdd608b37f7aa5cca4c1d99e1af89c638e4cc07e2e852",
+    "outputs/training_v2/final/seed123/best.pt": "e9dfb09da5a6d9672a02555c181ba6e531ed0eb88c065df82813e5ae1a3950dc"
+  },
+  "results": {
+    "42": {
+      "shape": [
+        221,
+        5,
+        160,
+        160
+      ],
+      "seconds": 154.6
+    },
+    "123": {
+      "shape": [
+        221,
+        5,
+        160,
+        160
+      ],
+      "seconds": 150.7
+    },
+    "patch_ids_in_order": "val redoslijed iz outputs/dataset_v2/patches.csv"
+  }
+}

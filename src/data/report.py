@@ -81,9 +81,10 @@ def group_review(ctx, patches):
     cfg = ctx.cfg
     px_cols = [f"px_{c}" for c in range(cfg.N_CLASSES)]
     total = cfg.PATCH * cfg.PATCH
+    idx = {name: c for c, name in cfg.CLASS_NAMES.items()}
     Pg = patches[patches.split.isin(SPLIT_NAMES)].copy()
     Pg["ignore_share"] = Pg["px_ignore"] / total
-    Pg["road_share"] = Pg["px_3"] / total
+    Pg["road_share"] = Pg[f"px_{idx['road']}"] / total
     Pg["has_b"] = Pg["px_1"] >= cfg.MIN_BUILDING_PX_FOR_QC
     b_rows = Pg[Pg.has_b]
     bs40, bs60, bs90 = _pct(b_rows.building_share, 40), _pct(b_rows.building_share, 60), _pct(b_rows.building_share, 90)
@@ -91,9 +92,10 @@ def group_review(ctx, patches):
     ev10, ev90 = _pct(b_rows.evid_ratio, 10), _pct(b_rows.evid_ratio, 90)
     flagged = Pg.qc_homogeneous | Pg.qc_low_evidence
     hf = cfg.HOMOGENEOUS_FRAC
-    groups = {
-        "homogena_voda": (Pg.homogeneity >= hf) & (Pg.dominant_class == 4),
-        "homogena_vegetacija": (Pg.homogeneity >= hf) & (Pg.dominant_class == 2),
+    groups = {"homogena_voda": (Pg.homogeneity >= hf) & (Pg.dominant_class == idx["water"])}
+    if "vegetation" in idx:                                  # v3 nema posebnu klasu vegetation
+        groups["homogena_vegetacija"] = (Pg.homogeneity >= hf) & (Pg.dominant_class == idx["vegetation"])
+    groups |= {
         "homogen_background": (Pg.homogeneity >= hf) & (Pg.dominant_class == 0),
         "tipicni": (Pg.homogeneity < hf) & Pg.has_b & Pg.building_share.between(bs40, bs60),
         "najgusca_izgradnja": Pg.has_b & (Pg.building_share >= bs90),
@@ -161,10 +163,18 @@ def _limitations(ctx):
 def _dataset_card(ctx, counts, balance, leak_final, limits):
     cfg, tol, stack, Q = ctx.cfg, ctx.tolerances, ctx.stack, ctx.Q
     exg_thr, ign = ctx.exg_thr, ctx.ign_tab
-    card = f"""# Dataset card: OSM-supervised ortho segmentation (v2)
+    classes = ""
+    if cfg.CLASS_REMAP is not None:
+        osm = ["background", "building", "vegetation", "road", "water"]
+        classes = ("\n## Klase\n" + ", ".join(f"{c} {n}" for c, n in cfg.CLASS_NAMES.items()) + ". Preslikavanje OSM klasa: "
+                   + ", ".join(f"{o} → {cfg.CLASS_NAMES[t]}" for o, t in zip(osm, cfg.CLASS_REMAP))
+                   + ". Klasa background zato uključuje i OSM vegetaciju.\n")
+    smoothing = (f"σ = {cfg.SIGMA_SMOOTH} px na {int(Q.smooth_zone.sum())} train patcheva; val/test tvrdi" if cfg.SMOOTHING
+                 else "isključeno; svi skupovi imaju samo tvrde maske")
+    card = f"""# Dataset card: OSM-supervised ortho segmentation ({cfg.DATASET_VERSION})
 
 Generisano: {dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')} · seed {cfg.SEED} · CRS {ctx.raster_crs.to_string()} · {ctx.res} m/px · patch {cfg.PATCH}×{cfg.PATCH}
-
+{classes}
 ## Sastav
 {md_table(pd.DataFrame([{'split': k, 'patcheva': v} for k, v in counts.items()]))}
 
@@ -176,11 +186,11 @@ Generisano: {dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')} · 
 * zajednički pomak maske: primijenjen ({tol['shift_applied_px'][0]:+.1f}, {tol['shift_applied_px'][1]:+.1f}) px; izvor: {tol['shift_source']}; agregirana pretraga: pik ({stack['dx']:+d}, {stack['dy']:+d}) px, p = {stack['p_value']:.4f}, detektovan: {ctx.stack_detected}
 * odluka: {tol['decision_note']}
 * ExG: {'isključeno' if exg_thr is None else f'prag {exg_thr:.3f} (FPR {cfg.EXG_FPR:.0%} na zgradama i putevima)'}; ignore ukupno {ign.loc['ignore ukupno', '% piksela']:.1f}% piksela, background {ign.loc['background (konačno)', '% piksela']:.1f}%
-* jedinica podjele: H3 rezolucija {ctx.split_res}
+* jedinica podjele: {getattr(ctx, 'split_unit_desc', f'H3 rezolucija {ctx.split_res}')}
 * filtracija zgrada: površina < {cfg.MIN_AREA_M2:.0f} m² ili elongation > {cfg.MAX_ELONGATION:.0f} → ignore
 * prag ExG za nemapirano zelenilo: {exg_thr if exg_thr is None else round(exg_thr, 3)}
 * QC prag (evid_ratio ≤ {ctx.low_evid_thr:.3f}): {ctx.thr_source}
-* zaglađivanje: σ = {cfg.SIGMA_SMOOTH} px na {int(Q.smooth_zone.sum())} train patcheva; val/test tvrdi
+* zaglađivanje: {smoothing}
 
 ## Split
 H3 rezolucija {cfg.H3_RES}, podjela po ćelijama, zaštitni prsten {cfg.BUFFER_TILES} patch. Provjere: {json.dumps({k: v for k, v in leak_final.items() if k != 'ok'})}
@@ -236,4 +246,6 @@ def run(ctx):
     _output_hashes(ctx)
     ctx.manifest.save()
     ctx.tables["limitations"] = limits
-    ctx.tables["requirements"] = pd.DataFrame(REQUIREMENTS, columns=["zahtjev", "korak", "izlaz"])
+    reqs = [x if x[1] != "smooth" or cfg.SMOOTHING else (x[0], x[1], "isključeno; efekat se mjeri posebnim treningom (docs/dnevnik.md)")
+            for x in REQUIREMENTS]
+    ctx.tables["requirements"] = pd.DataFrame(reqs, columns=["zahtjev", "korak", "izlaz"])

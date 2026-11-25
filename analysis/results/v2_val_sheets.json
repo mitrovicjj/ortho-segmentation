@@ -1,0 +1,72 @@
+{
+  "script": "analysis/v2_val_sheets.py",
+  "script_sha256": "1255cb8a2d5597be96d6d981ba11b307fe2ab161b20843c03c433bc995662e59",
+  "seed": 1,
+  "created_utc": "2026-11-25T11:20:33+00:00",
+  "libraries": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.22.0",
+    "h3": "4.5.0",
+    "matplotlib": "3.11.1"
+  },
+  "inputs": {
+    "outputs/dataset_v2/patches.csv": "e1df42bd51a68872c93af1f3e9ca1ccaae8f71be2ad5990abf7ae749aaddf9c8",
+    "outputs/training_v2/final/seed42/val_per_patch.npz": "180be9dac04147b9e52be58543c225ed8bd5e0a5bc81298364f59101434bc2a3",
+    "outputs/analysis/v2_val_logits_seed42.npy": "be117cd5c58265920260fc4776098d41a99f8bb228d30e7a3826f24213c9036d"
+  },
+  "results": {
+    "urban": [
+      "891e1b12a6fffff_013440_007040",
+      "891e1b12a63ffff_010240_007040",
+      "891e1b12a77ffff_007040_008320",
+      "891e1b12a6fffff_013440_008960",
+      "891e1b12a6bffff_012800_005120",
+      "891e1b12a73ffff_008320_004480",
+      "891e1b12a6bffff_012160_003840",
+      "891e1b12a67ffff_010240_010240"
+    ],
+    "bg_veg": [
+      {
+        "patch_id": "891e1b10c2bffff_028800_024960",
+        "osm_background_predicted_vegetation_share": 0.962
+      },
+      {
+        "patch_id": "891e1b10c2bffff_028160_024320",
+        "osm_background_predicted_vegetation_share": 0.954
+      },
+      {
+        "patch_id": "891e1b10c33ffff_022400_024960",
+        "osm_background_predicted_vegetation_share": 0.882
+      },
+      {
+        "patch_id": "891e1b10c33ffff_023040_023680",
+        "osm_background_predicted_vegetation_share": 0.881
+      },
+      {
+        "patch_id": "891e1b10c2bffff_028160_024960",
+        "osm_background_predicted_vegetation_share": 0.872
+      },
+      {
+        "patch_id": "891e1b10c33ffff_022400_023680",
+        "osm_background_predicted_vegetation_share": 0.843
+      },
+      {
+        "patch_id": "891e1b10c33ffff_022400_024320",
+        "osm_background_predicted_vegetation_share": 0.819
+      },
+      {
+        "patch_id": "891e1b10c33ffff_023040_024320",
+        "osm_background_predicted_vegetation_share": 0.786
+      }
+    ],
+    "figures": [
+      "outputs/analysis/v2_sheet_urban.png",
+      "outputs/analysis/v2_sheet_bg_veg.png"
+    ]
+  }
+}

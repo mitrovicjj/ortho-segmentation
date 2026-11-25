@@ -164,7 +164,8 @@ def split_map(ctx):
         Gm[ti_k, tj_k] = code_map[s_k]
     fig, ax = plt.subplots(figsize=(7, 7))
     ax.imshow(Gm, cmap=ListedColormap(["#4c78a8", "#f58518", "#54a24b", "#bbbbbb"]), vmin=0, vmax=3, interpolation="nearest")
-    ax.set_title(f"Podjela patcheva, H3 res {ctx.split_res} (plavo train, narandžasto val, zeleno test, sivo buffer)", fontsize=9)
+    unit = getattr(ctx, "split_unit_desc", f"H3 res {ctx.split_res}")
+    ax.set_title(f"Podjela patcheva, {unit} (plavo train, narandžasto val, zeleno test, sivo buffer)", fontsize=9)
     ax.set_xlabel("kolona prozora")
     ax.set_ylabel("red prozora")
     _save(ctx, fig, "08_podjela.png")

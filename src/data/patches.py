@@ -70,10 +70,12 @@ def boundary_evidence(rgb, msk, seed, min_building_px, patch):
 def tile_signature(ctx):
     # potpis: sve što utiče na sadržaj slika i maski
     cfg = ctx.cfg
-    return hashlib.sha256(json.dumps({
-        "version": cfg.NOTEBOOK_VERSION, "layers": {k: sha256_file(ctx.dirs["layers"] / f"{k}.geojson") for k in ctx.layers},
-        "exg_thr": ctx.exg_thr, "exg_on": cfg.UNMAPPED_GREEN_AS_IGNORE, "blob": cfg.MIN_GREEN_BLOB_PX, "patch": cfg.PATCH, "nodata": cfg.NODATA_MAX_FRAC,
-        "active_tiles": len(ctx.active_tiles), "save_images": cfg.SAVE_IMAGES}, sort_keys=True, default=str).encode()).hexdigest()
+    sig = {"version": cfg.NOTEBOOK_VERSION, "layers": {k: sha256_file(ctx.dirs["layers"] / f"{k}.geojson") for k in ctx.layers},
+           "exg_thr": ctx.exg_thr, "exg_on": cfg.UNMAPPED_GREEN_AS_IGNORE, "blob": cfg.MIN_GREEN_BLOB_PX, "patch": cfg.PATCH, "nodata": cfg.NODATA_MAX_FRAC,
+           "active_tiles": len(ctx.active_tiles), "save_images": cfg.SAVE_IMAGES}
+    if cfg.CLASS_REMAP is not None:                    # ključ se dodaje samo kad postoji, da potpis v2 ostane isti
+        sig["class_remap"] = list(cfg.CLASS_REMAP)
+    return hashlib.sha256(json.dumps(sig, sort_keys=True, default=str).encode()).hexdigest()
 
 
 def _generate(ctx, tiles, signature, csv_path, sig_path):

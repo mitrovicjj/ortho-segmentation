@@ -1,0 +1,62 @@
+{
+  "script": "analysis/v2_train_labels.py",
+  "script_sha256": "21011cdd1e3858724d742e6ce5db09996d0d4b9741b90dcdb7e2230321228001",
+  "seed": null,
+  "created_utc": "2026-11-25T11:11:18+00:00",
+  "libraries": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.22.0",
+    "h3": "4.5.0",
+    "matplotlib": "3.11.1"
+  },
+  "inputs": {
+    "outputs/dataset_v2/patches.csv": "e1df42bd51a68872c93af1f3e9ca1ccaae8f71be2ad5990abf7ae749aaddf9c8",
+    "outputs/dataset_v2/cleaning_decisions.csv": "9f5e2232a1a14618b602608749a94fc8f76099a42e5291c8b186af6dd6707961"
+  },
+  "results": {
+    "train_patches": 1002,
+    "smoothed_patches": 74,
+    "valid_train_pixels": 390040849,
+    "pixels_in_smoothed_patches_pct": 7.47,
+    "target_changed_threshold": 0.99,
+    "target_changed_pct_of_smoothed_patches": 11.68,
+    "target_changed_pct_of_all_train_pixels": 0.87,
+    "argmax_changed_pixels": 16927,
+    "smoothed_patches_with_a_cleaning_decision_row": 33,
+    "cleaning_decision_reasons": [
+      {
+        "decision": "exclude_from_splits",
+        "reason": "zaštitni_prsten_izmedju_skupova",
+        "rows": 439
+      },
+      {
+        "decision": "flag_only",
+        "reason": "homogen_patch",
+        "rows": 126
+      },
+      {
+        "decision": "flag_only",
+        "reason": "slab_dokaz_o_ivicama_zgrada",
+        "rows": 86
+      },
+      {
+        "decision": "weight",
+        "reason": "homogen_patch",
+        "rows": 248
+      },
+      {
+        "decision": "weight",
+        "reason": "slab_dokaz_o_ivicama_zgrada",
+        "rows": 129
+      }
+    ],
+    "homogeneous_train_patches": 248,
+    "homogeneous_weight": 0.3,
+    "homogeneous_share_of_sampling_pct": 9.7
+  }
+}

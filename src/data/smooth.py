@@ -1,6 +1,7 @@
 """Korak smooth: zaglađivanje oznaka (Gauss, σ = 2 px) u zonama intenzivne izgradnje.
 
-Tvrda maska se uvijek čuva, a val i test se nikad ne zaglađuju.
+Tvrda maska se uvijek čuva, a val i test se nikad ne zaglađuju. Kad je `SMOOTHING` isključen (v3), korak samo
+provjerava da soft maske ne postoje i da su tvrde maske iste kao pri podjeli.
 """
 from __future__ import annotations
 
@@ -25,8 +26,26 @@ def gaussian_soft_mask(mask, sigma, n_classes):
     return soft
 
 
+def _run_disabled(ctx, Q, is_train, soft_dir, masks):
+    # zaglađivanje isključeno (v3): kolone ostaju radi istog formata tabele, ali nijedan patch nema soft masku
+    Q["smooth_zone"] = False
+    Q["label_type"] = "hard"
+    Q["soft_mask_file"] = ""
+    if soft_dir.exists():
+        for f_ in soft_dir.glob("*.npy"):
+            f_.unlink()
+    assert not soft_dir.exists() or not any(soft_dir.glob("*.npy")), "soft maske ne smiju postojati kad je zaglađivanje isključeno"
+    for s_ in SPLIT_NAMES:
+        assert split_mask_hash(Q, s_, masks) == ctx.mask_hash_at_split[s_], "tvrde maske su promijenjene"
+    ctx.manifest.data["derived"]["smoothing"] = {"enabled": False, "sigma_px": None, "n_smoothed": 0, "n_train": int(is_train.sum())}
+    ctx.manifest.save()
+
+
 def run(ctx):
     cfg, Q, is_train, soft_dir, masks = ctx.cfg, ctx.Q, ctx.is_train, ctx.dirs["masks_soft"], ctx.dirs["masks"]
+    if not cfg.SMOOTHING:
+        _run_disabled(ctx, Q, is_train, soft_dir, masks)
+        return
 
     # zone
     tb = Q[is_train & Q.has_buildings & Q.evid_ratio.notna()]

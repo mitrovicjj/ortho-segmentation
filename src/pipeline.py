@@ -1,22 +1,26 @@
-"""Pokretanje pripreme skupa: `python -m src.pipeline <korak>`.
+"""Pokretanje pripreme skupa: `python -m src.pipeline <korak> [--version v2|v3]`.
 
 Koraci dijele stanje u memoriji, pa komanda izvršava sve korake do i uključujući `<korak>`. Slike i maske se ne
-generišu ponovo ako se potpis poklapa (vidi `src/data/patches.py`). Izlaz po defaultu ide u `outputs/dataset_v2_repro`,
-a OSM snapshot se uzima iz zamrznutog skupa. Upis u `outputs/dataset_v2` se odbija.
+generišu ponovo ako se potpis poklapa (vidi `src/data/patches.py`). OSM snapshot se uvijek uzima iz zamrznutog v2
+skupa, pa v2 i v3 imaju iste ulaze.
+
+* v2: izlaz po defaultu ide u `outputs/dataset_v2_repro`. Upis u `outputs/dataset_v2` se uvijek odbija.
+* v3: izlaz po defaultu ide u `outputs/dataset_v3`. Taj direktorijum se može napraviti samo jednom: ako već postoji
+  (`manifest.json`), upis se odbija, a ponavljanje ide u drugi `--out`.
 """
 from __future__ import annotations
 
 import argparse
 import shutil
-from dataclasses import replace
 from pathlib import Path
 
 import matplotlib
 
-from src.config import Config
+from src.config import Config, config_for
 
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "outputs" / "dataset_v2"
+CREATE_ONCE = [ROOT / "outputs" / "dataset_v3"]
 STEPS = ["ortho", "osm", "clean", "align", "rasterize", "patches", "split", "visual", "qc", "smooth", "report"]
 
 
@@ -36,12 +40,18 @@ def step_functions():
 
 
 def default_out(cfg):
-    return ROOT / "outputs" / ("dataset_v2_debug" if cfg.DEBUG_MAX_TILES else "dataset_v2_repro")
+    if cfg.DATASET_VERSION == "v2":
+        return ROOT / "outputs" / ("dataset_v2_debug" if cfg.DEBUG_MAX_TILES else "dataset_v2_repro")
+    return ROOT / "outputs" / (f"dataset_{cfg.DATASET_VERSION}_debug" if cfg.DEBUG_MAX_TILES else f"dataset_{cfg.DATASET_VERSION}")
 
 
 def check_out(out):
-    if Path(out).resolve() == FROZEN.resolve():
+    p = Path(out).resolve()
+    if p == FROZEN.resolve():
         raise ValueError(f"{FROZEN} je zamrznut skup i ne smije biti izlaz; izaberi drugi --out")
+    for d in CREATE_ONCE:
+        if p == d.resolve() and (p / "manifest.json").exists():
+            raise ValueError(f"{d} već postoji i zamrznut je; za ponavljanje izaberi drugi --out (npr. {d.name}_repro)")
 
 
 def run_until(step, cfg=None, out=None, ortho_path=None, osm_from=FROZEN / "osm_raw", figures=True):
@@ -64,13 +74,14 @@ def run_until(step, cfg=None, out=None, ortho_path=None, osm_from=FROZEN / "osm_
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Priprema skupa, koraci se izvršavaju redom do izabranog koraka")
     parser.add_argument("step", choices=STEPS)
-    parser.add_argument("--out", type=Path, help="izlazni direktorijum (default outputs/dataset_v2_repro); zamrznuti skup je zabranjen")
+    parser.add_argument("--version", choices=["v2", "v3"], default="v2", help="verzija skupa (default v2)")
+    parser.add_argument("--out", type=Path, help="izlazni direktorijum (default zavisi od verzije); zamrznuti skupovi su zabranjeni")
     parser.add_argument("--osm-from", type=Path, default=FROZEN / "osm_raw", help="direktorijum sa sačuvanim OSM snapshotom")
     parser.add_argument("--debug-tiles", type=int, help="probni režim na povezanom dijelu scene")
     parser.add_argument("--no-figures", action="store_true")
     args = parser.parse_args(argv)
     matplotlib.use("Agg")
-    cfg = replace(Config(), DEBUG_MAX_TILES=args.debug_tiles)
+    cfg = config_for(args.version, DEBUG_MAX_TILES=args.debug_tiles)
     run_until(args.step, cfg, args.out, osm_from=args.osm_from, figures=not args.no_figures)
 
 

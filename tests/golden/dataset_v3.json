@@ -1,0 +1,129 @@
+{
+  "_source": "outputs/dataset_v3: manifest.json, outputs_hashes.csv, leakage_report.json, patches.csv",
+  "_created_from_manifest_utc": "2026-11-25T11:20:25+00:00",
+  "_dataset_hash_for_reference_only": "0a87eb3cf82d233720116dcbb08f720165432c3e6e6f4d4f67536ac92b710ec2",
+  "_code_hash": "8723801985820e08b5680149e516da6f86ab91e92de16c99c8dbc4126cb97f0d",
+  "seed": 42,
+  "crs": "EPSG:32634",
+  "libraries": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "rasterio": "1.5.0",
+    "geopandas": "1.1.4",
+    "shapely": "2.1.2",
+    "pyproj": "3.7.2",
+    "h3": "4.5.0",
+    "osmnx": "2.1.1",
+    "matplotlib": "3.11.1"
+  },
+  "config": {
+    "PATCH": 640,
+    "H3_RES": 9,
+    "EXPECTED_CRS": "EPSG:32634",
+    "MIN_AREA_M2": 20.0,
+    "MAX_ELONGATION": 10.0,
+    "CANNY": [
+      50,
+      150,
+      1.4
+    ],
+    "PROF_TILES": 50,
+    "ALIGN_TILES": 120,
+    "SEARCH_RADIUS_PX": 30,
+    "DISTANCE_THRESHOLD_PX": 3.0,
+    "SPLIT_RATIOS": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "SPLIT_SEARCH_K": 5000,
+    "SPLIT_H3_RES_CANDIDATES": [
+      9,
+      8
+    ],
+    "BUFFER_TILES": 1,
+    "HOMOGENEOUS_FRAC": 0.95,
+    "EXG_FPR": 0.01,
+    "MIN_GREEN_BLOB_PX": 50,
+    "TOLERANCE_GRID_PX": [
+      1,
+      2,
+      3,
+      5,
+      9
+    ],
+    "STACK_P_ALPHA": 0.01,
+    "MAX_CI_WIDTH_PX": 6.0,
+    "NOTEBOOK_VERSION": "3.0",
+    "SIGMA_SMOOTH": 2.0,
+    "UNMAPPED_GREEN_AS_IGNORE": false,
+    "NODATA_MAX_FRAC": 0.5,
+    "DATASET_VERSION": "v3",
+    "N_CLASSES": 4,
+    "CLASS_NAMES": {
+      "0": "background",
+      "1": "building",
+      "2": "road",
+      "3": "water"
+    },
+    "CLASS_REMAP": [
+      0,
+      1,
+      0,
+      2,
+      3
+    ],
+    "SMOOTHING": false,
+    "SPLIT_UNITS": "h3_groups",
+    "SPLIT_GROUPS_K": 32,
+    "SPLIT_WATER_EDGE_FEATURE": true,
+    "SPLIT_MIN_EFFECTIVE_UNITS": 4,
+    "SPLIT_LOCAL_SEARCH": true,
+    "SPLIT_NOT_IN_TEST": [
+      "outputs/dataset_v2/splits.csv",
+      "val"
+    ],
+    "MIN_UNITS_PER_SPLIT": 4,
+    "HOMOGENEOUS_WEIGHT": 0.3
+  },
+  "inputs": {
+    "campus.tif": "c948429b20d74a84e3338a5efa8f14e02c3602386e36190cb7d410c478c3b536"
+  },
+  "files": {
+    "patches.csv": "b7961026ee89b15666d5db46b3ae806e541208f79d1a30143661237f4d4e4766",
+    "splits.csv": "d538ca7bbfa8d97cfc7a74b5a45561d674daf39c19b72a93fcf0d29baf815989",
+    "cleaning_decisions.csv": "5aee729feb1d752783feed0b0bfd0e4575cf8a303f1290db71d4dcea6aaaf4fb",
+    "leakage_report.json": "c5d579fb6e9a3b45cfe5dd4f3ffd26ddad784cf1eaa0babad2c7ba9dad1a11c5",
+    "alignment/tolerances.json": "1bad3c4799d90e582e04fc3e4e05f1a5c80c585b662afe1aba770596439b93b3",
+    "layers/buildings.geojson": "3dbe6afd6d0f85861b35c8615d92d0bfac58ac175b6dd0ae9441d30f711695bc",
+    "layers/roads.geojson": "b266ee415f9e4216b6b132ec64611f6446692f3d7aa611193d3e75c1b87f5932",
+    "layers/vegetation.geojson": "9ace56ad4de4a9e7cc05bee172edaf5dcc8ff6cc8ccc5e16f2cd0cec1dae7ccc",
+    "layers/water.geojson": "286832c2a1a6cf958745834c4d9cae77cdff1add3b800a62319defba5258be06",
+    "layers/ignore.geojson": "9a613f04d5893a9fa1c95f941ea128acf8e967832d25d904948d14d3ffb15a5d",
+    "osm_raw/buildings.geojson": "d3d1f235e4ebeb43a819d945d1d5c8f47adc16df5a894d086d7637ab376b7e6d",
+    "osm_raw/roads.geojson": "7720fa944e1f1d53e61436cdff4fa5117043537f16434b12856764024397681f",
+    "osm_raw/water.geojson": "781ea56148222ee8aac4b5523114ad0ba739e3b3d584b3e113acf5b5d1f678d6",
+    "osm_raw/vegetation.geojson": "a5e42f5f3e87acb357e99492fb98339dc2c5c93db6b8f5686d5a944cb332d6a9"
+  },
+  "directories": {
+    "images": "7a7cdbc2d3f2698bcb312fae79f1e067bb5ed043714085d95845c6b6c4710410",
+    "masks": "e41c69ac5b9c0bd50f55889633b3c2ad0bf7f0ddebcb7edfd1155e58aad70e32"
+  },
+  "mask_hash_final": {
+    "train": "14e54161d1a9ab3caec9b6bc752ec934228da7c1c5b4818dfd3f3287164f6e75",
+    "val": "a3d99903d7f1e6b347038220b2070cfda3fc752af82a999fc35e618e1650e98b",
+    "test": "72bd44bd4395d06582464a95a3a358a7b9ea4eb3e85bff99233221dec7b24bec"
+  },
+  "counts": {
+    "patches_per_split": {
+      "train": 990,
+      "buffer": 495,
+      "test": 242,
+      "val": 205
+    },
+    "smoothed_train_patches": 0
+  }
+}

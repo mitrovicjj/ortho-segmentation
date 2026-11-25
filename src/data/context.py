@@ -18,7 +18,9 @@ class Context:
     def __init__(self, cfg: Config, out: Path, ortho_path: Path, figures: bool = True):
         self.cfg, self.out, self.ortho_path, self.figures = cfg, Path(out), Path(ortho_path), figures
         self.dirs = {k: self.out / v for k, v in OUTPUT_DIRS.items()}
-        for d in [self.out, *self.dirs.values()]:
+        for k, d in [("out", self.out), *self.dirs.items()]:
+            if k == "masks_soft" and not cfg.SMOOTHING:      # bez zaglađivanja nema ni direktorijuma za soft maske
+                continue
             d.mkdir(parents=True, exist_ok=True)
         self.manifest = Manifest(self.out, cfg)
         self.manifest.save()

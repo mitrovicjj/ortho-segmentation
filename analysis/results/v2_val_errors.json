@@ -1,0 +1,551 @@
+{
+  "script": "analysis/v2_val_errors.py",
+  "script_sha256": "849fc71aa64df089ae764c1a8a9404456020e2cfae5365cf960be46b0cb98df8",
+  "seed": 0,
+  "created_utc": "2026-11-25T11:19:47+00:00",
+  "libraries": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.22.0",
+    "h3": "4.5.0",
+    "matplotlib": "3.11.1"
+  },
+  "inputs": {
+    "outputs/dataset_v2/patches.csv": "e1df42bd51a68872c93af1f3e9ca1ccaae8f71be2ad5990abf7ae749aaddf9c8",
+    "outputs/dataset_v2/manifest.json": "76c47c409863ccc6480b93360a4a329efabb38c87ec9cfe6b33377e44d22aabb",
+    "outputs/training_v2/final/seed42/val_per_patch.npz": "180be9dac04147b9e52be58543c225ed8bd5e0a5bc81298364f59101434bc2a3",
+    "outputs/training_v2/final/seed42/train_done.json": "87f0e58c81c3bd6edc0c05380befc70863772c677d0aa8e2efa1962d2bec53db",
+    "outputs/analysis/v2_val_logits_seed42.npy": "be117cd5c58265920260fc4776098d41a99f8bb228d30e7a3826f24213c9036d",
+    "outputs/training_v2/final/seed123/val_per_patch.npz": "502ae913808bd68e479e4da928c3957fd6cf0d0f44cb7e7db974f200785fa41c",
+    "outputs/training_v2/final/seed123/train_done.json": "e9fa114f773e9534837e57ce137dbc87a4db21c96d36a1ceecb863c8452d6c92",
+    "outputs/analysis/v2_val_logits_seed123.npy": "a0671c9adf375f3c98ee4fb954c39172adb0fb4e87fecaa9cbebea9918dfd876"
+  },
+  "results": {
+    "val_patches": 221,
+    "val_patches_without_qc_flags": 109,
+    "seeds": {
+      "42": {
+        "cpu_vs_saved_t4": {
+          "miou_cpu": 0.604445,
+          "miou_saved": 0.60444,
+          "pixels_different_pct": 0.01
+        },
+        "saved": {
+          "miou": 0.6044,
+          "miou_without_qc_patches": 0.4141,
+          "iou": {
+            "background": 0.3349,
+            "building": 0.6899,
+            "vegetation": 0.635,
+            "road": 0.368,
+            "water": 0.9944
+          },
+          "predicted_over_osm_area": {
+            "background": 0.598,
+            "building": 1.209,
+            "vegetation": 1.197,
+            "road": 1.387,
+            "water": 0.995
+          },
+          "miou_per_split_unit": {
+            "881e1b12bdfffff": {
+              "patches": 39,
+              "miou": 1.0
+            },
+            "881e1b12a7fffff": {
+              "patches": 119,
+              "miou": 0.4669
+            },
+            "881e1b10c3fffff": {
+              "patches": 63,
+              "miou": 0.4694
+            }
+          },
+          "miou_without_water": 0.5069
+        },
+        "merged_background_vegetation": {
+          "iou": {
+            "background+vegetation": 0.7778,
+            "building": 0.6899,
+            "road": 0.368,
+            "water": 0.9944
+          },
+          "miou": 0.7075
+        },
+        "error_shares": {
+          "background<->vegetation_pct": 45.8,
+          "background<->road_pct": 17.3,
+          "background<->building_pct": 27.9,
+          "errors_involving_background_pct": 91.0
+        },
+        "vegetation_recall_by_group": {
+          "homogeni": {
+            "osm_vegetation_mpx": 10.63,
+            "correct_pct": 99.9,
+            "to_background_pct": 0.0
+          },
+          "ostali": {
+            "osm_vegetation_mpx": 12.0,
+            "correct_pct": 72.4,
+            "to_background_pct": 19.3
+          }
+        },
+        "pos_weight": [
+          2.148,
+          5.722,
+          3.192,
+          10.0,
+          3.398
+        ],
+        "logit_correction": {
+          "bez_korekcije": {
+            "miou": 0.6044,
+            "miou_without_qc_patches": 0.4141,
+            "iou": {
+              "background": 0.3349,
+              "building": 0.6899,
+              "vegetation": 0.635,
+              "road": 0.368,
+              "water": 0.9944
+            },
+            "predicted_over_osm_area": {
+              "background": 0.598,
+              "building": 1.209,
+              "vegetation": 1.197,
+              "road": 1.388,
+              "water": 0.995
+            },
+            "miou_per_split_unit": {
+              "881e1b12bdfffff": {
+                "patches": 39,
+                "miou": 1.0
+              },
+              "881e1b12a7fffff": {
+                "patches": 119,
+                "miou": 0.4669
+              },
+              "881e1b10c3fffff": {
+                "patches": 63,
+                "miou": 0.4694
+              }
+            }
+          },
+          "korekcija_0.5_ln_w": {
+            "miou": 0.6109,
+            "miou_without_qc_patches": 0.42,
+            "iou": {
+              "background": 0.3589,
+              "building": 0.6941,
+              "vegetation": 0.6356,
+              "road": 0.3716,
+              "water": 0.9944
+            },
+            "predicted_over_osm_area": {
+              "background": 0.665,
+              "building": 1.162,
+              "vegetation": 1.194,
+              "road": 1.22,
+              "water": 0.995
+            },
+            "miou_per_split_unit": {
+              "881e1b12bdfffff": {
+                "patches": 39,
+                "miou": 1.0
+              },
+              "881e1b12a7fffff": {
+                "patches": 119,
+                "miou": 0.4744
+              },
+              "881e1b10c3fffff": {
+                "patches": 63,
+                "miou": 0.4735
+              }
+            }
+          },
+          "korekcija_ln_w": {
+            "miou": 0.6147,
+            "miou_without_qc_patches": 0.4237,
+            "iou": {
+              "background": 0.3792,
+              "building": 0.6954,
+              "vegetation": 0.6362,
+              "road": 0.3684,
+              "water": 0.9944
+            },
+            "predicted_over_osm_area": {
+              "background": 0.733,
+              "building": 1.11,
+              "vegetation": 1.189,
+              "road": 1.067,
+              "water": 0.995
+            },
+            "miou_per_split_unit": {
+              "881e1b12bdfffff": {
+                "patches": 39,
+                "miou": 1.0
+              },
+              "881e1b12a7fffff": {
+                "patches": 119,
+                "miou": 0.4787
+              },
+              "881e1b10c3fffff": {
+                "patches": 63,
+                "miou": 0.4745
+              }
+            }
+          }
+        },
+        "osm_background_predicted_vegetation_exg": {
+          "n_sampled": 196180,
+          "exg_threshold": 0.2019,
+          "share_above_threshold_pct": 1.6,
+          "p10_p50_p90": [
+            0.006,
+            0.068,
+            0.165
+          ]
+        },
+        "bf1_building_wide_grid": {
+          "tolerance_px": [
+            1,
+            2,
+            3,
+            5,
+            9,
+            15,
+            20,
+            30,
+            45
+          ],
+          "bez_korekcije": {
+            "f1": [
+              0.032,
+              0.054,
+              0.079,
+              0.125,
+              0.207,
+              0.323,
+              0.407,
+              0.542,
+              0.69
+            ],
+            "precision": [
+              0.039,
+              0.064,
+              0.095,
+              0.15,
+              0.248,
+              0.383,
+              0.479,
+              0.621,
+              0.758
+            ],
+            "recall": [
+              0.028,
+              0.046,
+              0.068,
+              0.107,
+              0.178,
+              0.279,
+              0.354,
+              0.481,
+              0.633
+            ]
+          },
+          "korekcija_ln_w": {
+            "f1": [
+              0.037,
+              0.062,
+              0.091,
+              0.144,
+              0.237,
+              0.364,
+              0.457,
+              0.606,
+              0.74
+            ],
+            "precision": [
+              0.043,
+              0.071,
+              0.105,
+              0.168,
+              0.275,
+              0.42,
+              0.521,
+              0.673,
+              0.79
+            ],
+            "recall": [
+              0.033,
+              0.055,
+              0.079,
+              0.126,
+              0.208,
+              0.321,
+              0.407,
+              0.55,
+              0.696
+            ]
+          }
+        }
+      },
+      "123": {
+        "cpu_vs_saved_t4": {
+          "miou_cpu": 0.591454,
+          "miou_saved": 0.591453,
+          "pixels_different_pct": 0.013
+        },
+        "saved": {
+          "miou": 0.5915,
+          "miou_without_qc_patches": 0.3964,
+          "iou": {
+            "background": 0.3229,
+            "building": 0.6861,
+            "vegetation": 0.5741,
+            "road": 0.3801,
+            "water": 0.994
+          },
+          "predicted_over_osm_area": {
+            "background": 0.723,
+            "building": 1.232,
+            "vegetation": 1.038,
+            "road": 1.442,
+            "water": 0.995
+          },
+          "miou_per_split_unit": {
+            "881e1b12bdfffff": {
+              "patches": 39,
+              "miou": 1.0
+            },
+            "881e1b12a7fffff": {
+              "patches": 119,
+              "miou": 0.4307
+            },
+            "881e1b10c3fffff": {
+              "patches": 63,
+              "miou": 0.4164
+            }
+          },
+          "miou_without_water": 0.4908
+        },
+        "merged_background_vegetation": {
+          "iou": {
+            "background+vegetation": 0.7733,
+            "building": 0.6861,
+            "road": 0.3801,
+            "water": 0.994
+          },
+          "miou": 0.7084
+        },
+        "error_shares": {
+          "background<->vegetation_pct": 49.3,
+          "background<->road_pct": 15.9,
+          "background<->building_pct": 27.3,
+          "errors_involving_background_pct": 92.9
+        },
+        "vegetation_recall_by_group": {
+          "homogeni": {
+            "osm_vegetation_mpx": 10.63,
+            "correct_pct": 93.4,
+            "to_background_pct": 6.5
+          },
+          "ostali": {
+            "osm_vegetation_mpx": 12.0,
+            "correct_pct": 57.5,
+            "to_background_pct": 34.4
+          }
+        },
+        "pos_weight": [
+          2.148,
+          5.722,
+          3.192,
+          10.0,
+          3.398
+        ],
+        "logit_correction": {
+          "bez_korekcije": {
+            "miou": 0.5915,
+            "miou_without_qc_patches": 0.3964,
+            "iou": {
+              "background": 0.3229,
+              "building": 0.6861,
+              "vegetation": 0.5741,
+              "road": 0.3801,
+              "water": 0.994
+            },
+            "predicted_over_osm_area": {
+              "background": 0.723,
+              "building": 1.232,
+              "vegetation": 1.038,
+              "road": 1.442,
+              "water": 0.995
+            },
+            "miou_per_split_unit": {
+              "881e1b12bdfffff": {
+                "patches": 39,
+                "miou": 1.0
+              },
+              "881e1b12a7fffff": {
+                "patches": 119,
+                "miou": 0.4307
+              },
+              "881e1b10c3fffff": {
+                "patches": 63,
+                "miou": 0.4164
+              }
+            }
+          },
+          "korekcija_0.5_ln_w": {
+            "miou": 0.5961,
+            "miou_without_qc_patches": 0.4011,
+            "iou": {
+              "background": 0.342,
+              "building": 0.69,
+              "vegetation": 0.5725,
+              "road": 0.3821,
+              "water": 0.994
+            },
+            "predicted_over_osm_area": {
+              "background": 0.79,
+              "building": 1.189,
+              "vegetation": 1.032,
+              "road": 1.265,
+              "water": 0.995
+            },
+            "miou_per_split_unit": {
+              "881e1b12bdfffff": {
+                "patches": 39,
+                "miou": 1.0
+              },
+              "881e1b12a7fffff": {
+                "patches": 119,
+                "miou": 0.4347
+              },
+              "881e1b10c3fffff": {
+                "patches": 63,
+                "miou": 0.4184
+              }
+            }
+          },
+          "korekcija_ln_w": {
+            "miou": 0.5984,
+            "miou_without_qc_patches": 0.4029,
+            "iou": {
+              "background": 0.3586,
+              "building": 0.6918,
+              "vegetation": 0.5703,
+              "road": 0.3772,
+              "water": 0.994
+            },
+            "predicted_over_osm_area": {
+              "background": 0.859,
+              "building": 1.143,
+              "vegetation": 1.025,
+              "road": 1.098,
+              "water": 0.995
+            },
+            "miou_per_split_unit": {
+              "881e1b12bdfffff": {
+                "patches": 39,
+                "miou": 1.0
+              },
+              "881e1b12a7fffff": {
+                "patches": 119,
+                "miou": 0.4358
+              },
+              "881e1b10c3fffff": {
+                "patches": 63,
+                "miou": 0.4191
+              }
+            }
+          }
+        },
+        "osm_background_predicted_vegetation_exg": {
+          "n_sampled": 172071,
+          "exg_threshold": 0.2019,
+          "share_above_threshold_pct": 1.6,
+          "p10_p50_p90": [
+            0.006,
+            0.061,
+            0.165
+          ]
+        }
+      }
+    },
+    "bf1_building_reference_pure_shift": {
+      "tolerance_px": [
+        1,
+        2,
+        3,
+        5,
+        9,
+        15,
+        20,
+        30,
+        45
+      ],
+      "patches": 60,
+      "f1_by_shift_px": {
+        "0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "5": [
+          0.206,
+          0.406,
+          0.503,
+          0.883,
+          0.89,
+          0.899,
+          0.907,
+          0.922,
+          0.944
+        ],
+        "10": [
+          0.102,
+          0.149,
+          0.258,
+          0.386,
+          0.607,
+          0.892,
+          0.901,
+          0.917,
+          0.941
+        ],
+        "16": [
+          0.065,
+          0.111,
+          0.158,
+          0.272,
+          0.444,
+          0.69,
+          0.889,
+          0.907,
+          0.93
+        ],
+        "25": [
+          0.049,
+          0.075,
+          0.109,
+          0.173,
+          0.321,
+          0.532,
+          0.601,
+          0.902,
+          0.927
+        ]
+      }
+    }
+  }
+}

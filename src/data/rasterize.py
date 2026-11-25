@@ -1,7 +1,8 @@
 """Korak rasterize: kompozicija višeklasne maske, prag ExG za nemapirano zelenilo i generisanje jednog patcha.
 
 Prioritet pri preklapanju: water > building > road > vegetation > background. Most pobjeđuje vodu, a ignore se
-postavlja samo preko piksela koji bi inače bili background ili vegetation.
+postavlja samo preko piksela koji bi inače bili background ili vegetation. Maska se uvijek gradi u 5 OSM klasa;
+ako konfiguracija ima `CLASS_REMAP` (v3), klase se na kraju preslikavaju u klase skupa.
 """
 from __future__ import annotations
 
@@ -61,6 +62,13 @@ def apply_unmapped_green(mask, rgb, thr, min_blob_px):
     return out, int(g.sum())
 
 
+def remap_classes(mask, remap):
+    # OSM klase iz compose_mask -> klase skupa; ignore (255) ostaje ignore
+    lut = np.arange(256, dtype=np.uint8)
+    lut[:len(remap)] = remap
+    return lut[mask]
+
+
 def layers_in_box(layers, bbox_geom):
     return {k: g.iloc[g.sindex.query(bbox_geom, predicate="intersects")] for k, g in layers.items()}
 
@@ -80,6 +88,8 @@ def build_tile(ctx, src, i, j):
     n_exg = 0
     if ctx.exg_thr is not None:
         msk, n_exg = apply_unmapped_green(msk, rgb, ctx.exg_thr, ctx.cfg.MIN_GREEN_BLOB_PX)
+    if ctx.cfg.CLASS_REMAP is not None:                 # poslije ExG pravila, koje radi nad OSM klasama
+        msk = remap_classes(msk, ctx.cfg.CLASS_REMAP)
     return rgb, msk, nodata_frac, n_exg
 
 
