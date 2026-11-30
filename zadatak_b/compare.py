@@ -26,7 +26,8 @@ def _load_outputs(d: Path) -> tuple[dict, dict]:
     return m, {it["patch_id"]: it for it in m["items"]}
 
 
-def compare_dirs(reference, candidate, max_abs=1e-2, min_agreement=0.999, n_classes=5) -> dict:
+def compare_dirs(reference, candidate, max_abs=1e-2, min_agreement=0.999, n_classes=4) -> dict:
+    # n_classes = 4: radni model je v3 (0 background, 1 building, 2 road, 3 water); koristi se samo za brojanje piksela po klasi
     mr, ir = _load_outputs(reference)
     mc, ic = _load_outputs(candidate)
     for key in ("model_sha256", "inputs_manifest_sha256"):

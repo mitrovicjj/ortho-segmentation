@@ -212,6 +212,85 @@ Sve na val skupu, bez treninga. Skripte: `analysis/v2_val_logits.py`, `analysis/
   0 Windows krajeva redova i `code_hash` `8723801985820e08…`, isti kao u manifestu v3. Svi `.py` i `.sh` fajlovi u
   commitima su već bili u Unix obliku, pa se sadržaj nijednog fajla nije promijenio.
 
+## 2026-11-25 (trening) i 2026-11-30 (analiza) · Prva dva v3 treninga: tvrde i zaglađene train maske
+
+* **Šta:** `notebooks/train_eval_dataset_v3.ipynb` u Colab-u (T4, torch 2.14.1, transformers 5.22.1), dva puta sa
+  istim podešavanjima i seed-ovima 42 i 123: `SMOOTH_ALL_TRAIN = False` (glavni trening) i `True` (sve train maske
+  zaglađene, σ = 2 px). Test nije evaluiran (`RUN_TEST = False`). Izlazi su preuzeti sa Drive-a u
+  `outputs/ortho-training-v3/final/` i `outputs/ortho-training-v3-smooth-all/final/`.
+* **Analiza:** `python -m analysis.v3_val_results` (~4 min), rezultat `analysis/results/v3_val_results.json`. Svi
+  brojevi u ovom unosu su iz tog fajla ili iz `val_aggregate_over_seeds.csv`, `crf_tuning_val.csv` i
+  `onnx_report.json` u folderima runova.
+* **Integritet:** sha256 oba `best.pt` i oba ONNX fajla se poklapa sa `run_manifest.json`. Hash train/val/test maski
+  je isti kao u `tests/golden/dataset_v3.json`, a `dataset_hash` je isti kao u lokalnom manifestu v3. mIoU izračunat
+  iz sačuvanih per-patch matrica konfuzije je tačno onaj koji je notebook ispisao.
+* **Tok treninga:** u sva četiri treninga najbolja epoha je 9, a early stopping staje na epohi 17 (strpljenje 8).
+  Epoha traje ~163 s sa tvrdim maskama i ~226 s sa zaglađivanjem, jer se soft maske računaju pri učitavanju.
+
+| Val (srednja vrijednost ± std preko 2 seed-a) | tvrde maske | sve train maske zaglađene |
+|---|---|---|
+| mIoU | **0.6679 ± 0.0022** | 0.6680 ± 0.0024 |
+| mIoU bez homogenih patcheva | 0.6127 ± 0.0091 | 0.6122 ± 0.0084 |
+| mIoU bez QC oznaka | 0.6145 ± 0.0085 | 0.6142 ± 0.0079 |
+| mIoU bez klase water | 0.5716 ± 0.0009 | 0.5719 ± 0.0013 |
+| IoU background / building / road / water | 0.763 / 0.601 / 0.351 / 0.957 | 0.764 / 0.600 / 0.352 / 0.956 |
+| BF1 building @ 3 px / 9 px | 0.098 / 0.259 | 0.098 / 0.260 |
+| AP50 zgrada (sve veličine) | 0.285 | 0.286 |
+
+* **95% intervali (bootstrap po 7 jedinica podjele), tvrde maske:** mIoU 0.669 [0.621, 0.709] (seed 42) i
+  0.666 [0.619, 0.707] (seed 123).
+
+### Zaglađivanje: nema mjerljivog uticaja
+
+* **Razlika zaglađeno − tvrdo, isti seed, isti val patchevi:** mIoU +0.0002 [−0.0001, +0.0007] (seed 42) i
+  +0.00002 [−0.0001, +0.0003] (seed 123). Srednji BF1 na 3 px: −0.0022 i −0.0001.
+* **Referenca za šum:** dva seed-a sa istim maskama se razlikuju za −0.0032 [−0.0093, +0.0033] mIoU, dakle oko 18
+  odnosno 160 puta više od efekta zaglađivanja. Interval iznad pokriva samo izbor val patcheva, ne slučajnost treninga.
+* **Predikcije su skoro iste:** između tvrdog i zaglađenog modela promijenjeno je najmanje 0.48% (seed 42) i 0.08%
+  (seed 123) val piksela, a između dva seed-a najmanje 3.3%. Kroz svih 17 epoha val mIoU zaglađenog i tvrdog
+  treninga sa istim seed-om se razlikuje najviše za 0.0013; između dva seed-a ta razlika ide do 0.031.
+* **Zašto je efekat tako mali:** σ = 2 px mijenja cilj (najveća vjerovatnoća ispod 0.99) na 4.63% validnih train
+  piksela, ali sa OSM klase pomjera samo **0.80% ukupne mase cilja**. OSM klasa ostaje najvjerovatnija na svim
+  pikselima osim 0.02%. 2 px su 20 cm, dok su greške OSM granica mnogo veće (BF1 je nizak i na 9 px, vidi analizu
+  v2 od 2026-11-05).
+* **Posljedica (po odluci od 2026-11-06):** glavni model ostaje v3 sa tvrdim maskama. Za rad: "Zaglađivanje svih
+  train maski (σ = 2 px) nije promijenilo val mIoU izvan šuma treninga (+0.0002 i +0.00002 za dva seed-a)."
+
+### v3 model po klasama i odnos prema v2
+
+| | v2, klase spojene poslije predikcije, v2 val (seed 42 / 123) | v3, tvrde maske, v3 val (seed 42 / 123) |
+|---|---|---|
+| mIoU | 0.7075 / 0.7084 | 0.6695 / 0.6663 |
+| mIoU bez klase water | 0.612 / 0.613 | 0.572 / 0.571 |
+| IoU background (+ vegetation) | 0.778 / 0.773 | 0.766 / 0.760 |
+| IoU building | 0.690 / 0.686 | 0.603 / 0.598 |
+| IoU road | 0.368 / 0.380 | 0.347 / 0.356 |
+| IoU water | 0.994 / 0.994 | 0.961 / 0.952 |
+| predviđena / OSM površina: building | 1.21 (seed 42) | 1.14 / 1.16 |
+| predviđena / OSM površina: road | 1.39 / 1.44 | 1.12 / 1.09 |
+
+* **Poređenje nije čisto:** 184 od 205 v3 val patcheva su bili u v2 train-u (14 u v2 prstenu, 7 u v2 val-u), pa v2
+  model nije moguće ocijeniti na v3 val-u. Razlika 0.708 naspram 0.668 zato miješa efekat spajanja klasa sa težim i
+  drugačijim val skupom. v2 val ima jednu jedinicu od 39 patcheva koja je samo voda (IoU water 0.994), a v3 val ima 6
+  stvarnih jedinica i 15 patcheva sa ivicom vode. Najveća razlika je kod zgrada (0.690 naspram 0.600).
+* **Šta se ipak vidi:** v3 model manje precjenjuje puteve (predviđena površina je 1.09–1.12 OSM površine, u v2
+  1.39–1.44) i nešto manje zgrade. To je mjerenje na različitim val skupovima, ne dokaz uzroka.
+* **Čišće poređenje je moguće na 211 patcheva** koji nisu bili ni u train-u ni u testu nijednog modela (190 iz v3
+  prstena i 21 iz v3 val-a; u v2 su to 185 patcheva prstena i 26 val). Treba inference oba modela na CPU-u. Još nije
+  urađeno; patchevi iz prstena su susjedni train patchevima, pa bi oba rezultata bila optimistična.
+* **Po jedinici podjele (tvrde maske):** mIoU 0.48–0.67, uz jednu malu jedinicu od 8 patcheva koja je samo voda
+  (1.0). Najslabija je `grupa19` (50 patcheva, ivica vode, 0.4% zgrada i 5.1% puteva): IoU building 0.07 i road
+  0.15. Road je najslabija klasa u svim jedinicama (0.15–0.47).
+* **CRF:** na 40 val patcheva za podešavanje nijedna od 8 kombinacija ne povećava mIoU (bez CRF-a 0.693, najbolji
+  CRF 0.688; zaglađeni model 0.694 i 0.690). CRF podiže BF1 na 3 px (0.063 → do 0.086), ali se po pravilu
+  notebooka ne primjenjuje jer ne povećava mIoU.
+* **ONNX (tvrde maske):** izvezen seed 42 (bolji val mIoU). `model_b1.onnx`: najveća razlika logita 4.8e-6, predviđene
+  klase 100% iste kao u PyTorch-u; `model_dynamic.onnx` radi za batch 1 i 4. Izlaz `[N, 4, 640, 640]`, klase 0
+  background, 1 building, 2 road, 3 water. sha256 `a63d3b959e42c164…`.
+* **Porijeklo koda:** `run_manifest.json` ima `git_commit: unknown` (Colab nema repo) i ne bilježi hash notebooka.
+  Run se sa `notebooks/train_eval_dataset_v3.ipynb` iz commita `c98c18e` povezuje samo datumom i konfiguracijom u
+  manifestu.
+
 ---
 
 ## Otvorena ograničenja (za poglavlje o ograničenjima)
@@ -221,3 +300,5 @@ Sve na val skupu, bez treninga. Skripte: `analysis/v2_val_logits.py`, `analysis/
 * Vizuelna QGIS ocjena nije urađena, pa je QC prag za slab dokaz o ivicama nekalibrisan.
 * Tolerancija pomaka OSM oznaka nije izmjerena ručno; BF1 se izvještava na mreži tolerancija.
 * Jedna scena i malo nezavisnih jedinica u val i test: intervali pouzdanosti su široki.
+* Treninzi u Colab-u ne bilježe verziju notebooka (nema git commita ni hash-a notebooka u `run_manifest.json`).
+* v2 i v3 modeli su ocijenjeni na različitim val skupovima; efekat spajanja klasa nije izolovan.
