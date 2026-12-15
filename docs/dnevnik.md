@@ -6,7 +6,8 @@ dolaze iz fajla koji je naveden kao dokaz, a analize se mogu ponoviti skriptama 
 `analysis/README.md`). Dnevnik se dopunjuje u istom commitu kao i posao na koji se odnosi.
 
 Oznake: **v2** = `outputs/dataset_v2` (5 klasa), **v3** = `outputs/dataset_v3` (4 klase). Test skup se ne koristi
-ni za jednu odluku; do sada nije evaluiran ni za jedan model.
+ni za jednu odluku. Evaluiran je tačno jednom, 2026-11-30, za radni model (v3, tvrde maske), poslije zamrzavanja
+konfiguracije.
 
 ---
 
@@ -290,6 +291,92 @@ Sve na val skupu, bez treninga. Skripte: `analysis/v2_val_logits.py`, `analysis/
 * **Porijeklo koda:** `run_manifest.json` ima `git_commit: unknown` (Colab nema repo) i ne bilježi hash notebooka.
   Run se sa `notebooks/train_eval_dataset_v3.ipynb` iz commita `c98c18e` povezuje samo datumom i konfiguracijom u
   manifestu.
+
+## 2026-11-30 · Odluka: radni model je v3 sa tvrdim maskama; konfiguracija zamrznuta
+
+* **Odluka:** radni model je v3 sa tvrdim maskama, oba seed-a se izvještavaju, a za ONNX i dio B koristi se seed 42
+  (`outputs/ortho-training-v3/final/model_b1.onnx`, sha256 `a63d3b959e42c164…`). Bez CRF-a i bez zaglađivanja.
+* **Zašto:** zaglađivanje nema mjerljiv uticaj, CRF ne povećava val mIoU, a dva seed-a se razlikuju za samo
+  0.003 val mIoU. Seed 42 ima bolji val mIoU (0.669 naspram 0.666). Korekcija logita za ln(`pos_weight`) nije
+  primijenjena.
+* **Posljedica:** poslije ovog unosa model se ne mijenja na osnovu test rezultata.
+* **Uz to:** `zadatak_b/compare.py` broji 4 klase (commit `53ed89a`).
+
+## 2026-11-30 · Test radnog modela (jednom)
+
+* **Šta:** isti notebook u Colab-u sa `RUN_TEST = True`, `RUN_CRF_TUNING = False` (CRF je odbijen na val-u, pa se
+  na testu ocjenjuje samo varijanta bez CRF-a), `RETRAIN = False`, `SMOOTH_ALL_TRAIN = False`. Evaluirano
+  2026-11-30T08:03:20Z, bez ponavljanja (`forced_repeat: false`), `config_hash` `711cd1df689041d1…`.
+* **Provjere da je ocijenjen pravi model:** vrijeme treninga i najbolja epoha u `train_done.json` su isti kao
+  2026-11-25, pa trening nije ponovljen. sha256 oba `best.pt` i oba ONNX fajla je isti kao prije testa, a val mIoU
+  (0.669 i 0.666) je nepromijenjen. U manifestu su `SMOOTH_ALL_TRAIN: false` i `crf: null`.
+
+| Test, 242 patcha, 9 jedinica podjele (mean ± std preko 2 seed-a) | test | val (radi poređenja) |
+|---|---|---|
+| mIoU | **0.6802 ± 0.0002** | 0.6679 ± 0.0022 |
+| mIoU bez homogenih patcheva (167 patcheva) | 0.6273 ± 0.0071 | 0.6127 ± 0.0091 |
+| mIoU bez QC oznaka (143 patcha) | 0.6245 ± 0.0083 | 0.6145 ± 0.0085 |
+| mIoU bez klase water | 0.5803 ± 0.0009 | 0.5716 ± 0.0009 |
+| IoU background / building / road / water | 0.752 / 0.543 / 0.447 / 0.980 | 0.763 / 0.601 / 0.351 / 0.957 |
+| BF1 building @ 3 px / 9 px | 0.082 / 0.214 | 0.098 / 0.259 |
+| AP50 zgrada: sve / velike | 0.187 / 0.451 | 0.285 / 0.506 |
+
+* **Po seed-u (95% interval, bootstrap po 9 jedinica):** mIoU 0.6803 [0.418, 0.720] (seed 42) i 0.6801
+  [0.420, 0.715] (seed 123).
+* **Preciznost / odziv (seed 42):** building 0.652 / 0.770, road 0.544 / 0.703, background 0.897 / 0.822,
+  water 0.996 / 0.986. Predviđena površina je 1.18 OSM površine za zgrade i 1.29 za puteve (seed 123: 1.19 i
+  1.21), dakle model precjenjuje obje klase, kao i na val-u.
+* **Tumačenje za rad:**
+  * Test (0.680) je blizu val-a (0.668), pa izbor modela na val-u nije dao optimističnu procjenu.
+  * Ukupni broj je stabilan, ali se klase razlikuju više: putevi su na testu bolji (0.447 naspram 0.351), a zgrade
+    slabije (0.543 naspram 0.601; AP50 0.187 naspram 0.285). Razlog je sadržaj jedinica u svakom skupu, ne model.
+  * Interval je širok i nesimetričan (donja granica oko 0.42), jer test ima samo 9 jedinica vrlo različitog
+    sadržaja. To je glavna nesigurnost rezultata i navodi se uz broj.
+  * Metrike mjere slaganje sa OSM-om. Dio "lažno pozitivnih" zgrada mogu biti zgrade koje u OSM-u nedostaju; to
+    nije provjereno.
+* **Dokaz:** `outputs/ortho-training-v3/final/test_evaluated.json`, `test_aggregate_bez_CRF.csv`,
+  `seed*/test_results_bez_CRF.json`, `run_manifest.json`, `model_card.md` (preuzeto sa Drive-a 2026-11-30).
+
+## 2026-11-30 · Moguća poboljšanja (za diskusiju i budući rad; ništa nije urađeno)
+
+* **Odluka:** radni model se više ne mijenja. Ovaj unos je materijal za poglavlja o diskusiji i budućem radu.
+* **Metodološka napomena:** test je iskorišten. Svako buduće poboljšanje bi se biralo i mjerilo samo na val-u, a
+  ponovna ocjena na testu bila bi druga upotreba testa i morala bi se navesti u radu. Glavni rezultat ostaje 0.680.
+* Prijedlozi su poredani od najrazumnijeg ka najmanje razumnom (odnos cijene i očekivane koristi).
+
+1. **Korekcija logita za ln(`pos_weight`)** (bez treninga).
+   * **Problem koji rješava:** model sistematski precjenjuje rijetke klase. Na testu (seed 42) preciznost / odziv
+     za zgrade su 0.652 / 0.770, a za puteve 0.544 / 0.703; predviđena površina je 1.18 i 1.29 OSM površine (na val-u
+     1.14–1.16 i 1.09–1.12). `pos_weight` u gubitku (1.0, 4.77, 10.0, 3.31 za background, building, road, water)
+     kažnjava propuštene piksele rijetkih klasa više nego lažne, pa gura model u tom smjeru.
+   * **Dokaz da pomaže:** na v2 val-u ista korekcija je dala mIoU 0.6044 → 0.6147 i 0.5915 → 0.5984, a predviđena
+     površina puteva je pala sa 1.39 na 1.07 OSM površine (seed 42; `analysis/results/v2_val_errors.json`). Na v3
+     nije izmjereno.
+   * **Cijena:** samo inference na val-u na CPU-u. Korekcija se može upisati u bias zadnjeg sloja, pa bi ONNX model
+     za dio B ostao istog oblika i brzine.
+2. **Ansambl dva seed-a ili test-time augmentacija (flip, rotacija)** (bez treninga).
+   * Uobičajeno daje mali, ali dosljedan dobitak; nije izmjereno.
+   * **Cijena:** inference je 2× (ansambl) do 8× (sve rotacije i flip) sporiji, što je za dio B na SPARC-u u
+     QEMU-u nepraktično. Ima smisla samo kao val mjerenje u diskusiji.
+3. **Trening otporniji na šum u oznakama.**
+   * **Dokaz da model uči šum OSM-a:** val loss je najniži u epohi 5 (seed 42, 0.910) i 7 (seed 123, 0.929) i
+     zatim raste do 1.038 i 1.050 u epohi 17. Train loss pada sa 1.27 na 0.59, a najbolji val mIoU je u epohi 9
+     (`seed*/train_log.csv`). Duži trening zato ne bi pomogao.
+   * **Moguće mjere:** jača augmentacija ili gubitak otporan na šum u oznakama. Svaka ideja traži po 2 treninga, a
+     dobitak je neizvjestan.
+4. **Bolje oznake** (najveći plafon, najviše posla).
+   * **Putevi:** širine su pretpostavljene, nisu izmjerene (`road_widths_measured.csv` ne postoji), a road je
+     najslabija klasa na val-u (0.351). Mjerenje širina na uzorku puteva po tipu u QGIS-u direktno popravlja oznake.
+   * **Zgrade:** ortofoto pokazuje krovove, a OSM osnove zgrada. BF1 zgrada je nizak i na 9 px (test 0.214), a
+     analiza v2 je pokazala da to nije jedan zajednički pomak oznaka (2026-11-05).
+   * **Cijena:** novi skup (v4) sa promijenjenim val i test maskama, pa sva poređenja kreću ispočetka.
+5. **Veći model (SegFormer-B2/B3):** ne preporučuje se. Plafon postavljaju oznake, ne kapacitet modela, a inference
+   u dijelu B bi bio znatno sporiji.
+
+* **Provjera umjesto poboljšanja:** ručni pregled ~50 lažno pozitivnih zgrada na **val-u** (ne na testu): koliko su
+  stvarne greške modela, a koliko zgrade koje u OSM-u nedostaju. To ne podiže metriku, ali pokazuje koliko je
+  preciznost zgrada (0.65) mjera modela, a koliko nepotpunosti OSM-a. Za rad sa slabim nadzorom to je vjerovatno
+  vrjednije od dodatnog poena mIoU.
 
 ---
 
